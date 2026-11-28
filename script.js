@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectModals();
   initContactActions();
   initMobileNav();
+  initTypewriter();
   initLucideIcons();
 });
 
@@ -851,4 +852,55 @@ function initLucideIcons() {
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
     window.lucide.createIcons();
   }
+}
+
+/* ==========================================================================
+   13. Animated Typewriter Subtitle for Hero Section
+   ========================================================================== */
+function initTypewriter() {
+  const el = document.getElementById('typewriter-text');
+  if (!el) return;
+
+  const roles = [
+    'Web Developer',
+    'Backend Engineer',
+    'Python & Data Analysis',
+    'Machine Learning',
+    'FastAPI & MERN Stack'
+  ];
+
+  let roleIdx = 0;
+  let charIdx = 0;
+  let isDeleting = false;
+  const typeSpeed = 90;
+  const deleteSpeed = 45;
+  const pauseEnd = 1800;
+  const pauseStart = 350;
+
+  function tick() {
+    const current = roles[roleIdx];
+
+    if (isDeleting) {
+      el.textContent = current.substring(0, charIdx - 1);
+      charIdx--;
+    } else {
+      el.textContent = current.substring(0, charIdx + 1);
+      charIdx++;
+    }
+
+    let delay = isDeleting ? deleteSpeed : typeSpeed;
+
+    if (!isDeleting && charIdx === current.length) {
+      delay = pauseEnd;
+      isDeleting = true;
+    } else if (isDeleting && charIdx === 0) {
+      isDeleting = false;
+      roleIdx = (roleIdx + 1) % roles.length;
+      delay = pauseStart;
+    }
+
+    setTimeout(tick, delay);
+  }
+
+  tick();
 }
