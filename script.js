@@ -182,11 +182,13 @@ function renderProjects(filter = 'all') {
   const filtered =
     filter === 'all'
       ? PORTFOLIO_DATA.projects
-      : PORTFOLIO_DATA.projects.filter((p) => p.category === filter);
+      : filter === 'data'
+      ? PORTFOLIO_DATA.projects.filter((p) => p.category === 'data' || p.category === 'ml')
+      : PORTFOLIO_DATA.projects.filter((p) => p.category === 'backend' || p.category === 'web' || p.category === 'tech');
 
   container.innerHTML = filtered
     .map((project) => {
-      const isData = project.category === 'data';
+      const isDataOrML = project.category === 'data' || project.category === 'ml';
       return `
       <div class="project-card glass-panel p-6 flex flex-col justify-between group relative overflow-hidden" data-id="${project.id}">
         <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-cyan-500/20 transition-all pointer-events-none"></div>
@@ -194,7 +196,7 @@ function renderProjects(filter = 'all') {
         <div>
           <div class="flex items-center justify-between mb-4">
             <span class="text-xs font-mono px-2.5 py-1 rounded-full ${
-              isData
+              isDataOrML
                 ? 'bg-cyan-500/10 text-cyan-300 border border-cyan-500/30'
                 : 'bg-purple-500/10 text-purple-300 border border-purple-500/30'
             }">
@@ -385,18 +387,24 @@ function renderCertifications() {
   container.innerHTML = PORTFOLIO_DATA.certifications
     .map(
       (cert) => `
-    <div class="glass-panel p-5 border ${cert.border} relative overflow-hidden group hover:scale-[1.02] transition-transform">
+    <div class="glass-panel p-5 border ${cert.border} relative overflow-hidden group hover:scale-[1.01] transition-all">
       <div class="flex items-start gap-4">
         <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${cert.color} flex items-center justify-center text-cyan-300 shrink-0">
           <i data-lucide="${cert.icon}" class="w-6 h-6"></i>
         </div>
-        <div>
+        <div class="w-full">
           <div class="flex items-center justify-between gap-2">
             <h4 class="text-sm md:text-base font-bold text-white group-hover:text-cyan-300 transition-colors">${cert.name}</h4>
             <span class="text-[11px] font-mono text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">${cert.year}</span>
           </div>
-          <div class="text-xs font-semibold text-indigo-400 mb-2">${cert.issuer}</div>
-          <p class="text-xs text-slate-300 leading-relaxed">${cert.details}</p>
+          <div class="text-xs font-semibold text-indigo-400 mb-2.5">${cert.issuer}</div>
+          ${
+            cert.bulletPoints && cert.bulletPoints.length
+              ? `<ul class="space-y-1.5 text-xs text-slate-300">
+                  ${cert.bulletPoints.map((bp) => `<li class="flex items-start gap-2"><span class="text-cyan-400 mt-0.5">▹</span><span class="leading-relaxed">${bp}</span></li>`).join('')}
+                </ul>`
+              : `<p class="text-xs text-slate-300 leading-relaxed">${cert.details || ''}</p>`
+          }
         </div>
       </div>
     </div>
