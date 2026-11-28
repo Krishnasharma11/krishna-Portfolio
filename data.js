@@ -12,6 +12,7 @@ const PORTFOLIO_DATA = {
     email: "mr.krishnasharma45@gmail.com",
     location: "Indore, India",
     availability: "Available for Full-time Roles & Engineering Opportunities",
+    profileImage: "profile.jpg",
     socials: {
       github: "https://github.com/Krishnasharma11",
       linkedin: "https://www.linkedin.com/in/krishnasharm",
